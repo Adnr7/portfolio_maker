@@ -1,0 +1,118 @@
+/* ============================================
+   MASONRY GALLERY STYLES
+   ============================================ */
+
+.masonry-gallery {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), 1fr);
+    gap: var(--gap, 16px);
+    width: 100%;
+}
+
+.masonry-item {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--color-bg-tertiary);
+    aspect-ratio: var(--aspect-ratio, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: masonry-fade-in 0.5s ease forwards;
+}
+
+@keyframes masonry-fade-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.masonry-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.masonry-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Placeholder for empty images */
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,
+            var(--color-bg-tertiary),
+            var(--color-bg-card-hover),
+            var(--color-bg-tertiary));
+    background-size: 200% 200%;
+    animation: placeholder-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes placeholder-shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-2);
+    opacity: 0.5;
+}
+
+.placeholder-text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+/* Hover overlay */
+.masonry-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.masonry-item:hover .masonry-overlay {
+    opacity: 1;
+}
+
+.overlay-icon {
+    font-size: 2rem;
+    transform: scale(0.8);
+    transition: transform var(--transition-fast);
+}
+
+.masonry-item:hover .overlay-icon {
+    transform: scale(1);
+}
+
+/* Responsive columns */
+@media (max-width: 1024px) {
+    .masonry-gallery {
+        --columns: 2 !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .masonry-gallery {
+        --columns: 1 !important;
+    }
+}

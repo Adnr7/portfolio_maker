@@ -1,0 +1,175 @@
+/* ============================================
+   BEFORE/AFTER COMPARISON SLIDER
+   ============================================ */
+
+.before-after {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    cursor: ew-resize;
+    user-select: none;
+    background: var(--color-bg-tertiary);
+}
+
+.before-after.dragging {
+    cursor: grabbing;
+}
+
+/* Images */
+.ba-image {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.ba-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* Placeholders */
+.ba-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-card-hover));
+}
+
+.ba-placeholder-before {
+    background: linear-gradient(135deg, var(--color-bg-card), var(--color-bg-secondary));
+}
+
+.ba-placeholder-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-2);
+    opacity: 0.5;
+}
+
+.ba-placeholder span:last-child {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+}
+
+/* Labels */
+.ba-label {
+    position: absolute;
+    bottom: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ba-label-before {
+    left: var(--space-4);
+}
+
+.ba-label-after {
+    right: var(--space-4);
+}
+
+/* Slider */
+.ba-slider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.ba-slider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--color-text-primary);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.ba-slider-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    background: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.before-after:hover .ba-slider-handle {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+}
+
+.before-after.dragging .ba-slider-handle {
+    transform: translate(-50%, -50%) scale(1.15);
+    background: var(--color-accent-primary);
+}
+
+.handle-arrow {
+    color: var(--color-bg-primary);
+    font-size: var(--text-sm);
+    line-height: 1;
+}
+
+.before-after.dragging .handle-arrow {
+    color: black;
+}
+
+/* Instructions */
+.ba-instructions {
+    position: absolute;
+    top: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-2) var(--space-4);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    opacity: 1;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.before-after:hover .ba-instructions {
+    opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ba-slider-handle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ba-label {
+        padding: var(--space-1) var(--space-3);
+        font-size: var(--text-xs);
+    }
+}

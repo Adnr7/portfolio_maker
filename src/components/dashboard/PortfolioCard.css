@@ -1,0 +1,367 @@
+/* ============================================
+   PORTFOLIO CARD - Premium Preview Card
+   ============================================ */
+
+.portfolio-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    animation: fadeSlideUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portfolio-card:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Preview Section */
+.portfolio-card__preview {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    padding: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Mockup inside preview */
+.portfolio-card__mockup {
+    width: 85%;
+    height: 80%;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform var(--transition-base);
+}
+
+.portfolio-card:hover .portfolio-card__mockup {
+    transform: scale(1.02);
+}
+
+.mockup-header {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+}
+
+.mockup-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.mockup-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.mockup-dots span:nth-child(1) {
+    background: #ff5f57;
+}
+
+.mockup-dots span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.mockup-dots span:nth-child(3) {
+    background: #28c840;
+}
+
+.mockup-content {
+    padding: var(--space-3);
+}
+
+.mockup-title-bar {
+    height: 8px;
+    width: 60%;
+    border-radius: 4px;
+    margin-bottom: var(--space-3);
+    opacity: 0.8;
+}
+
+.mockup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+}
+
+.mockup-block {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+}
+
+/* Hover overlay */
+.portfolio-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.portfolio-card:hover .portfolio-card__overlay {
+    opacity: 1;
+}
+
+.overlay-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.overlay-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.overlay-btn.primary {
+    background: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
+}
+
+.overlay-btn.primary:hover {
+    background: var(--color-accent-secondary);
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+/* Status badge */
+.portfolio-card__status {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.portfolio-card__status.draft {
+    background: rgba(113, 113, 122, 0.3);
+    color: var(--color-text-secondary);
+}
+
+.portfolio-card__status.live {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--color-success);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.portfolio-card__status.live .status-dot {
+    animation: pulse 2s infinite;
+}
+
+/* Template badge */
+.portfolio-card__template {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: 4px 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+    text-transform: capitalize;
+}
+
+/* Info section */
+.portfolio-card__info {
+    padding: var(--space-4);
+}
+
+.portfolio-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+    position: relative;
+}
+
+.portfolio-card__title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-primary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.portfolio-card__menu-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text-tertiary);
+    font-size: var(--text-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.portfolio-card__menu-btn:hover {
+    background: var(--glass-bg-light);
+    color: var(--color-text-primary);
+}
+
+/* Dropdown menu */
+.portfolio-card__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 160px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-dropdown);
+    padding: var(--space-2);
+    animation: scaleIn 0.15s ease;
+}
+
+.portfolio-card__menu button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.portfolio-card__menu button:hover {
+    background: var(--glass-bg-light);
+    color: var(--color-text-primary);
+}
+
+.portfolio-card__menu button.danger:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--color-error);
+}
+
+.portfolio-card__menu hr {
+    border: none;
+    border-top: 1px solid var(--glass-border);
+    margin: var(--space-2) 0;
+}
+
+/* Meta info */
+.portfolio-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-tertiary);
+}
+
+.meta-icon {
+    font-size: 0.875rem;
+}
+
+.meta-divider {
+    color: var(--color-text-muted);
+}
+
+/* Quick stats */
+.portfolio-card__stats {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--glass-border);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-primary);
+}
+
+.stat-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .portfolio-card__preview {
+        aspect-ratio: 16 / 9;
+    }
+
+    .portfolio-card__stats {
+        gap: var(--space-2);
+    }
+}

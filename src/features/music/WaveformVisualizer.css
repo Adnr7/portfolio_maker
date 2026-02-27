@@ -1,0 +1,27 @@
+/* ============================================
+  WAVEFORM VISUALIZER STYLES
+  ============================================ */
+
+.waveform-visualizer {
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+.waveform-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.waveform-times {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
